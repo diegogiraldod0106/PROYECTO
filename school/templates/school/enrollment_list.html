@@ -1,24 +1,47 @@
 {% extends 'school/base.html' %}
 {% block title %}Matrículas{% endblock %}
 {% block content %}
-<h2>Matrículas</h2>
-<a href="{% url 'enrollment_create' %}">Crear Matrícula</a>
-<table>
-<thead><tr><th>Estudiante</th><th>Curso</th><th>Fecha</th><th>Nota</th><th>Acciones</th></tr></thead>
-<tbody>
-{% for e in enrollments %}
-<tr>
-    <td>{{ e.student }}</td>
-    <td>{{ e.course }}</td>
-    <td>{{ e.date_enrolled }}</td>
-    <td>{% if e.grade %}{{ e.grade }}{% else %}-{% endif %}</td>
-    <td>
-        <a href="{% url 'enrollment_delete' e.pk %}">Eliminar</a>
-    </td>
-</tr>
-{% empty %}
-<tr><td colspan="5">No hay matrículas.</td></tr>
-{% endfor %}
-</tbody>
-</table>
+
+<div class="card">
+    <h2><i class="fas fa-clipboard-list"></i> Matrículas</h2>
+    
+    <a href="{% url 'enrollment_create' %}" class="btn" style="margin-bottom: 1rem;">
+        <i class="fas fa-clipboard-check"></i> Crear Matrícula
+    </a>
+
+    {% if enrollments %}
+    <table>
+        <thead>
+            <tr>
+                <th>Estudiante</th>
+                <th>Curso</th>
+                <th>Fecha</th>
+                <th>Nota</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in enrollments %}
+            <tr>
+                <td>{{ e.student }}</td>
+                <td>{{ e.course }}</td>
+                <td>{{ e.date_enrolled }}</td>
+                <td>{% if e.grade %}{{ e.grade }}{% else %}--{% endif %}</td>
+                <td>
+                    <a href="{% url 'enrollment_delete' e.pk %}" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.9rem;">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-clipboard"></i>
+        <p>No hay matrículas registradas</p>
+    </div>
+    {% endif %}
+</div>
+
 {% endblock %}

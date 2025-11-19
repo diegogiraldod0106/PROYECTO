@@ -1,23 +1,46 @@
 {% extends 'school/base.html' %}
 {% block title %}Instructores{% endblock %}
 {% block content %}
-<h2>Instructores</h2>
-<a href="{% url 'instructor_create' %}">Crear Instructor</a>
-<table>
-<thead><tr><th>Nombre</th><th>Email</th><th>Acciones</th></tr></thead>
-<tbody>
-{% for i in instructors %}
-<tr>
-    <td>{{ i.first_name }} {{ i.last_name }}</td>
-    <td>{{ i.email }}</td>
-    <td>
-        <a href="{% url 'instructor_update' i.pk %}">Editar</a> |
-        <a href="{% url 'instructor_delete' i.pk %}">Eliminar</a>
-    </td>
-</tr>
-{% empty %}
-<tr><td colspan="3">No hay instructores.</td></tr>
-{% endfor %}
-</tbody>
-</table>
+
+<div class="card">
+    <h2><i class="fas fa-chalkboard-teacher"></i> Instructores</h2>
+    
+    <a href="{% url 'instructor_create' %}" class="btn" style="margin-bottom: 1rem;">
+        <i class="fas fa-user-plus"></i> Crear Instructor
+    </a>
+
+    {% if instructors %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in instructors %}
+            <tr>
+                <td>{{ i.first_name }} {{ i.last_name }}</td>
+                <td>{{ i.email }}</td>
+                <td>
+                    <a href="{% url 'instructor_update' i.pk %}" class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.9rem;">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+                    <a href="{% url 'instructor_delete' i.pk %}" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.9rem;">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-user-slash"></i>
+        <p>No hay instructores registrados</p>
+    </div>
+    {% endif %}
+</div>
+
 {% endblock %}

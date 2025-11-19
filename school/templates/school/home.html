@@ -1,31 +1,134 @@
 {% extends 'school/base.html' %}
-{% block title %}Inicio - Eco Admin{% endblock %}
+{% block title %}Dashboard - Eco Admin{% endblock %}
 {% block content %}
-<h2>Dashboard</h2>
-<p>Instructores (últimos 5):</p>
-<ul>
-    {% for ins in instructors %}
-    <li>{{ ins }} — {{ ins.email }}</li>
-    {% empty %}
-    <li>No hay instructores.</li>
-    {% endfor %}
-</ul>
 
-<p>Cursos (últimos 5):</p>
-<ul>
-    {% for c in courses %}
-    <li>{{ c }}</li>
-    {% empty %}
-    <li>No hay cursos.</li>
-    {% endfor %}
-</ul>
+<div class="dashboard-header">
+    <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+    <p>Resumen general del sistema educativo</p>
+</div>
 
-<p>Estudiantes (últimos 5):</p>
-<ul>
-    {% for s in students %}
-    <li>{{ s }}</li>
-    {% empty %}
-    <li>No hay estudiantes.</li>
-    {% endfor %}
-</ul>
+<div class="dashboard-grid">
+    <!-- Card Instructores -->
+    <div class="card">
+        <h3><i class="fas fa-chalkboard-teacher"></i> Instructores (últimos 5)</h3>
+        {% if instructors %}
+        <ul>
+            {% for ins in instructors %}
+            <li>
+                <div>
+                    <strong>{{ ins.first_name }} {{ ins.last_name }}</strong>
+                    <div style="font-size: 0.9rem; color: #666;">{{ ins.email }}</div>
+                </div>
+                <span class="badge">{{ forloop.counter }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-user-slash"></i>
+            <p>No hay instructores registrados</p>
+            <a href="{% url 'instructor_create' %}" class="btn" style="margin-top: 1rem;">
+                <i class="fas fa-plus"></i> Agregar Instructor
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Card Cursos -->
+    <div class="card">
+        <h3><i class="fas fa-book"></i> Cursos (últimos 5)</h3>
+        {% if courses %}
+        <ul>
+            {% for c in courses %}
+            <li>
+                <div>
+                    <strong>{{ c.code }}</strong> - {{ c.title }}
+                    {% if c.instructor %}
+                    <div style="font-size: 0.9rem; color: #666;">Instructor: {{ c.instructor }}</div>
+                    {% endif %}
+                </div>
+                <span class="badge">{{ forloop.counter }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-book-open"></i>
+            <p>No hay cursos disponibles</p>
+            <a href="{% url 'course_create' %}" class="btn" style="margin-top: 1rem;">
+                <i class="fas fa-plus"></i> Crear Curso
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Card Estudiantes -->
+    <div class="card">
+        <h3><i class="fas fa-users"></i> Estudiantes (últimos 5)</h3>
+        {% if students %}
+        <ul>
+            {% for s in students %}
+            <li>
+                <div>
+                    <strong>{{ s.first_name }} {{ s.last_name }}</strong>
+                    <div style="font-size: 0.9rem; color: #666;">{{ s.email }}</div>
+                </div>
+                <span class="badge">{{ forloop.counter }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-user-graduate"></i>
+            <p>No hay estudiantes registrados</p>
+            <a href="{% url 'student_create' %}" class="btn" style="margin-top: 1rem;">
+                <i class="fas fa-plus"></i> Agregar Estudiante
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Estadísticas Rápidas -->
+<div class="card">
+    <h3><i class="fas fa-chart-bar"></i> Estadísticas del Sistema</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+            <div style="font-size: 2rem; color: #4CAF50; font-weight: bold;">{{ instructors.count }}</div>
+            <div style="color: #666;">Instructores</div>
+        </div>
+        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+            <div style="font-size: 2rem; color: #2196F3; font-weight: bold;">{{ courses.count }}</div>
+            <div style="color: #666;">Cursos</div>
+        </div>
+        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+            <div style="font-size: 2rem; color: #FF9800; font-weight: bold;">{{ students.count }}</div>
+            <div style="color: #666;">Estudiantes</div>
+        </div>
+        <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+            <div style="font-size: 2rem; color: #9C27B0; font-weight: bold;">0</div>
+            <div style="color: #666;">Matrículas Activas</div>
+        </div>
+    </div>
+</div>
+
+<!-- Acciones Rápidas -->
+<div class="card">
+    <h3><i class="fas fa-bolt"></i> Acciones Rápidas</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        <a href="{% url 'instructor_create' %}" class="btn">
+            <i class="fas fa-user-plus"></i> Nuevo Instructor
+        </a>
+        <a href="{% url 'course_create' %}" class="btn">
+            <i class="fas fa-plus-circle"></i> Crear Curso
+        </a>
+        <a href="{% url 'student_create' %}" class="btn">
+            <i class="fas fa-user-graduate"></i> Agregar Estudiante
+        </a>
+        <a href="{% url 'enrollment_create' %}" class="btn">
+            <i class="fas fa-clipboard-check"></i> Nueva Matrícula
+        </a>
+    </div>
+</div>
+
 {% endblock %}

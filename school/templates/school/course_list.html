@@ -1,24 +1,48 @@
 {% extends 'school/base.html' %}
 {% block title %}Cursos{% endblock %}
 {% block content %}
-<h2>Cursos</h2>
-<a href="{% url 'course_create' %}">Crear Curso</a>
-<table>
-<thead><tr><th>Código</th><th>Título</th><th>Instructor</th><th>Acciones</th></tr></thead>
-<tbody>
-{% for c in courses %}
-<tr>
-    <td>{{ c.code }}</td>
-    <td>{{ c.title }}</td>
-    <td>{% if c.instructor %}{{ c.instructor }}{% else %}--{% endif %}</td>
-    <td>
-        <a href="{% url 'course_update' c.pk %}">Editar</a> |
-        <a href="{% url 'course_delete' c.pk %}">Eliminar</a>
-    </td>
-</tr>
-{% empty %}
-<tr><td colspan="4">No hay cursos.</td></tr>
-{% endfor %}
-</tbody>
-</table>
+
+<div class="card">
+    <h2><i class="fas fa-book"></i> Cursos</h2>
+    
+    <a href="{% url 'course_create' %}" class="btn" style="margin-bottom: 1rem;">
+        <i class="fas fa-plus-circle"></i> Crear Curso
+    </a>
+
+    {% if courses %}
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Título</th>
+                <th>Instructor</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in courses %}
+            <tr>
+                <td>{{ c.code }}</td>
+                <td>{{ c.title }}</td>
+                <td>{% if c.instructor %}{{ c.instructor }}{% else %}--{% endif %}</td>
+                <td>
+                    <a href="{% url 'course_update' c.pk %}" class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.9rem;">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+                    <a href="{% url 'course_delete' c.pk %}" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.9rem;">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-book-open"></i>
+        <p>No hay cursos disponibles</p>
+    </div>
+    {% endif %}
+</div>
+
 {% endblock %}

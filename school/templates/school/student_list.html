@@ -1,16 +1,46 @@
 {% extends 'school/base.html' %}
 {% block title %}Estudiantes{% endblock %}
 {% block content %}
-<h2>Estudiantes</h2>
-<a href="{% url 'student_create' %}">Crear Estudiante</a>
-<ul>
-{% for s in students %}
-    <li>{{ s.first_name }} {{ s.last_name }} — {{ s.email }} 
-        (<a href="{% url 'student_update' s.pk %}">editar</a> | 
-         <a href="{% url 'student_delete' s.pk %}">eliminar</a>)
-    </li>
-{% empty %}
-    <li>No hay estudiantes.</li>
-{% endfor %}
-</ul>
+
+<div class="card">
+    <h2><i class="fas fa-users"></i> Estudiantes</h2>
+    
+    <a href="{% url 'student_create' %}" class="btn" style="margin-bottom: 1rem;">
+        <i class="fas fa-user-plus"></i> Crear Estudiante
+    </a>
+
+    {% if students %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.first_name }} {{ s.last_name }}</td>
+                <td>{{ s.email }}</td>
+                <td>
+                    <a href="{% url 'student_update' s.pk %}" class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.9rem;">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+                    <a href="{% url 'student_delete' s.pk %}" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.9rem;">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-user-graduate"></i>
+        <p>No hay estudiantes registrados</p>
+    </div>
+    {% endif %}
+</div>
+
 {% endblock %}

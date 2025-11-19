@@ -11,8 +11,17 @@ def home(request):
     instructors = Instructor.objects.all()[:5]
     courses = Course.objects.all()[:5]
     students = Student.objects.all()[:5]
-    return render(request, 'school/home.html', {'instructors': instructors, 'courses': courses, 'students': students})
-
+    
+    # Pasar los conteos totales para las estadísticas
+    context = {
+        'instructors': instructors,
+        'courses': courses,
+        'students': students,
+        'instructors_count': Instructor.objects.count(),
+        'courses_count': Course.objects.count(),
+        'students_count': Student.objects.count(),
+    }
+    return render(request, 'school/home.html', context)
 # Instructor CRUD
 def instructor_list(request):
     instructors = Instructor.objects.all()

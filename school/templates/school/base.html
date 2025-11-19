@@ -3,29 +3,24 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <title>{% block title %}Eco Admin{% endblock %}</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}Eco Admin - Gestión{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{% static 'school/style.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
     <header>
-        <h1><a href="{% url 'home' %}">Eco Admin - Gestión</a></h1>
+        <h1><a href="{% url 'home' %}"><i class="fas fa-leaf"></i> Eco Admin - Gestión</a></h1>
         <nav>
-            <a href="{% url 'instructor_list' %}">Instructores</a> |
-            <a href="{% url 'course_list' %}">Cursos</a> |
-            <a href="{% url 'student_list' %}">Estudiantes</a> |
-            <a href="{% url 'enrollment_list' %}">Matrículas</a>
+            <a href="{% url 'instructor_list' %}"><i class="fas fa-chalkboard-teacher"></i> Instructores</a>
+            <a href="{% url 'course_list' %}"><i class="fas fa-book"></i> Cursos</a>
+            <a href="{% url 'student_list' %}"><i class="fas fa-users"></i> Estudiantes</a>
+            <a href="{% url 'enrollment_list' %}"><i class="fas fa-clipboard-list"></i> Matrículas</a>
         </nav>
-        <hr>
     </header>
 
     <main>
         {% block content %}{% endblock %}
     </main>
-
-    <footer>
-        <hr>
-        <p>Proyecto Parcia - Programación Web</p>
-    </footer>
 </body>
 </html>
