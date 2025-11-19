@@ -1,0 +1,24 @@
+{% extends 'school/base.html' %}
+{% block title %}Matrículas{% endblock %}
+{% block content %}
+<h2>Matrículas</h2>
+<a href="{% url 'enrollment_create' %}">Crear Matrícula</a>
+<table>
+<thead><tr><th>Estudiante</th><th>Curso</th><th>Fecha</th><th>Nota</th><th>Acciones</th></tr></thead>
+<tbody>
+{% for e in enrollments %}
+<tr>
+    <td>{{ e.student }}</td>
+    <td>{{ e.course }}</td>
+    <td>{{ e.date_enrolled }}</td>
+    <td>{% if e.grade %}{{ e.grade }}{% else %}-{% endif %}</td>
+    <td>
+        <a href="{% url 'enrollment_delete' e.pk %}">Eliminar</a>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No hay matrículas.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'school/base.html' %}
+{% block title %}Inicio - Eco Admin{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Instructores (últimos 5):</p>
+<ul>
+    {% for ins in instructors %}
+    <li>{{ ins }} — {{ ins.email }}</li>
+    {% empty %}
+    <li>No hay instructores.</li>
+    {% endfor %}
+</ul>
+
+<p>Cursos (últimos 5):</p>
+<ul>
+    {% for c in courses %}
+    <li>{{ c }}</li>
+    {% empty %}
+    <li>No hay cursos.</li>
+    {% endfor %}
+</ul>
+
+<p>Estudiantes (últimos 5):</p>
+<ul>
+    {% for s in students %}
+    <li>{{ s }}</li>
+    {% empty %}
+    <li>No hay estudiantes.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

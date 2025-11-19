@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Eco Admin{% endblock %}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="{% static 'school/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'home' %}">Eco Admin - Gestión</a></h1>
+        <nav>
+            <a href="{% url 'instructor_list' %}">Instructores</a> |
+            <a href="{% url 'course_list' %}">Cursos</a> |
+            <a href="{% url 'student_list' %}">Estudiantes</a> |
+            <a href="{% url 'enrollment_list' %}">Matrículas</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <p>Proyecto Parcia - Programación Web</p>
+    </footer>
+</body>
+</html>

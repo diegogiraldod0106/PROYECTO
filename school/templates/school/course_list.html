@@ -1,0 +1,24 @@
+{% extends 'school/base.html' %}
+{% block title %}Cursos{% endblock %}
+{% block content %}
+<h2>Cursos</h2>
+<a href="{% url 'course_create' %}">Crear Curso</a>
+<table>
+<thead><tr><th>Código</th><th>Título</th><th>Instructor</th><th>Acciones</th></tr></thead>
+<tbody>
+{% for c in courses %}
+<tr>
+    <td>{{ c.code }}</td>
+    <td>{{ c.title }}</td>
+    <td>{% if c.instructor %}{{ c.instructor }}{% else %}--{% endif %}</td>
+    <td>
+        <a href="{% url 'course_update' c.pk %}">Editar</a> |
+        <a href="{% url 'course_delete' c.pk %}">Eliminar</a>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="4">No hay cursos.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
